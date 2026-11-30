@@ -1,0 +1,9 @@
+fastapi
+uvicorn
+pymongo
+email-validator
+argon2-cffi
+python-jose
+python-multipart
+pypdf
+requests
