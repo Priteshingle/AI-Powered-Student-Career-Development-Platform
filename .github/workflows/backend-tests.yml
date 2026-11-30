@@ -28,6 +28,19 @@ jobs:
           python -m pip install --upgrade pip
           pip install -r requirements-dev.txt
 
+
+
+      - name: Verify test environment
+        run: |
+          if [ -n "$GROQ_API_KEY" ]; then
+            echo "GROQ_API_KEY is configured"
+          else
+            echo "GROQ_API_KEY is missing"
+            exit 1
+          fi
+        env:
+          GROQ_API_KEY: test-api-key
+
       - name: Run tests
         working-directory: backend
         env:
